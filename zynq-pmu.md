@@ -36,7 +36,7 @@ CONFIG_CMDLINE_FORCE=y
 setenv bootargs "earlycon clk_ignore_unused console=ttyPS0,115200n8"
 ```
 
-I recommend setting them all, although it seems like u-boot wins.  So `CONFIG_CMDLINE_FORCE=y` apparently isn't forceful enough...
+I recommend setting them all, although it seems like u-boot wins.  `CONFIG_CMDLINE_FORCE=y` apparently isn't always forceful enough...
 
 ## PMU version mis-match
 
@@ -44,8 +44,18 @@ With luck, the boot process will go further and show an error like the following
 
 ```
 [    0.048617] Kernel panic - not syncing: zynqmp_plat_init power management API version error. Expected: v0.3 - Found: v1.1
+...
 ```
 
-This error actually comes from `zynqmp_firmware_probe()` in `drivers/firmware/xilinx/zynqmp.c`.
+The "Found:" PMU firmware version is also printed by the Xilinx FSBL.  eg.
 
-https://github.com/Xilinx/linux-xlnx/blob/85077014c1d2f88d7ab1c10ec7643c73c4da66ac/drivers/firmware/xilinx/zynqmp.c#L2160
+```
+Xilinx Zynq MP First Stage Boot Loader 
+Release 2019.1   Aug 16 2021  -  20:32:07
+...
+PMUFW:  v1.1
+```
+
+This error actually comes from [`zynqmp_firmware_probe()`](https://github.com/Xilinx/linux-xlnx/blob/85077014c1d2f88d7ab1c10ec7643c73c4da66ac/drivers/firmware/xilinx/zynqmp.c#L2160) in `drivers/firmware/xilinx/zynqmp.c`.
+
+`ZYNQMP_PM_VERSION` is found either in [`include/linux/firmware/xlnx-zynqmp.`](https://github.com/Xilinx/linux-xlnx/blob/af88f405134da108f814cfdf5eac9f2b60f2b800/include/linux/firmware/xlnx-zynqmp.h#L19-L20)
