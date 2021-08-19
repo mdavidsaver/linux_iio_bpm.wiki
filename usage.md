@@ -39,24 +39,36 @@ $ ls /srv/tftp/buildroot
 Image  rootfs.cpio.uboot  system.bit.bin  zynqmp-zcu102-rev1.0.dtb
 ```
 
-Long form configuration.  Note that `$fdt_addr` is used twice.  First as scratch space for bitstream file, the overwritten with a device tree binary.
+Long form configuration for manual execution.  Note that `$fdt_addr` is used twice.  First as scratch space for bitstream file, the overwritten with a device tree binary.
 
 ```
-kernel_addr=0x80000
-initrd_addr=0x2000000
-fdt_addr=0x4000000
+setenv bin_name "buildroot/system.bit.bin"
+setenv kernel_addr 0x80000
+setenv initrd_addr 0x2000000
+setenv initrd_name "buildroot/rootfs.cpio.uboot"
+setenv fdt_addr 0x4000000
+setenv fdt_name "buildroot/zynqmp-zcu102-rev1.0.patch.dtb"
 dhcp ${kernel_addr}
-tftpboot ${fdt_addr} buildroot/system.bit.bin
+tftpboot ${fdt_addr} ${bin_name}
+fpga info 0
 fpga load 0 ${fdt_addr} ${filesize}
-tftpboot ${initrd_addr} buildroot/rootfs.cpio.uboot
-tftpboot ${fdt_addr} buildroot/zynqmp-zcu102-rev1.0.dtb
-booti ${kernel_addr} ${initrd_addr} ${fdt_addr}
+tftpboot ${initrd_addr} ${initrd_name}
+tftpboot ${fdt_addr} ${fdt_name}
+booti ${kernel_addr} ${initrd_addr} ${fdt_addr}'
 ```
 
 Condensed configuration
 
 ```
-setenv netboot 'dhcp ${kernel_addr} && tftpboot ${fdt_addr} buildroot/system.bit.bin && fpga info 0 && fpga load 0 ${fdt_addr} ${filesize} && tftpboot ${initrd_addr} buildroot/rootfs.cpio.uboot && tftpboot ${fdt_addr} buildroot/zynqmp-zcu102-rev1.0.dtb && booti ${kernel_addr} ${initrd_addr} ${fdt_addr}'
-setenv bootcmd 'run netboot'
+setenv bin_name "buildroot/system.bit.bin"
+setenv kernel_addr 0x80000
+setenv initrd_addr 0x2000000
+setenv initrd_name "buildroot/rootfs.cpio.uboot"
+setenv fdt_addr 0x4000000
+setenv fdt_name "buildroot/zynqmp-zcu102-rev1.0.patch.dtb"
+setenv netboot 'dhcp ${kernel_addr} && tftpboot ${fdt_addr} ${bin_name} && fpga info 0 && fpga load 0 ${fdt_addr} ${filesize} && tftpboot ${initrd_addr} ${initrd_name} && tftpboot ${fdt_addr} ${fdt_name} && booti ${kernel_addr} ${initrd_addr} ${fdt_addr}'
+setenv modeboot netboot
+setenv bootcmd 'run $modeboot'
+saveenv
 ```
 
