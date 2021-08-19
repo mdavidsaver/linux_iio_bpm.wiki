@@ -10,8 +10,7 @@ Demo configuration based on buildroot 2021.05 with xilinx 2017.4 kernel.
 This needs to be obtained separately, or the provided `zynqmp_zcu102_defconfig` needs to be updated to do so.
 
 **Note** With the ZYNQ platform, there is coupling between the xilinx first stage bootloader, u-boot, and the Linux kernel
-involving a power management co-processor (PMU) which restricts the range over versions
-(I don't fully understand the coupling between the xilinx first stage bootloader, PMU micro, u-boot, and Linux)
+involving a power management co-processor (PMU) which restricts the range of versions of all three pieces of software which may be used together.
 
 ```sh
 git clone --branch zcu102 https://github.com/mdavidsaver/buildroot.git
