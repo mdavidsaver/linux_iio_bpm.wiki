@@ -61,13 +61,13 @@ Long form configuration for manual execution.  Note that `$fdt_addr` is used twi
 
 ```
 setenv autoload no
-setenv boot_dir "buildroot/"
-setenv bin_name "system.bit.bin"
 setenv kernel_addr 0x80000
 setenv initrd_addr 0x2000000
+setenv fdt_addr 0x4000000
+setenv boot_dir "buildroot/"
+setenv bin_name "system.bit.bin"
 setenv image_name "Image"
 setenv initrd_name "rootfs.cpio.uboot"
-setenv fdt_addr 0x4000000
 setenv fdt_name "zynqmp-zcu102-rev1.0.patched.dtb"
 dhcp
 tftpboot ${fdt_addr} ${boot_dir}/${bin_name}
