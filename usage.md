@@ -86,7 +86,7 @@ setenv autoload no
 setenv kernel_addr 0x80000
 setenv initrd_addr 0x2000000
 setenv fdt_addr 0x4000000
-setenv boot_dir "buildroot2/"
+setenv boot_dir "buildroot/"
 setenv bin_name "system.bit.bin"
 setenv image_name "Image"
 setenv initrd_name "rootfs.cpio.uboot"
