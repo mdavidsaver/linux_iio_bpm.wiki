@@ -13,6 +13,7 @@ This may be done by changing the linux kernel command line arguments to include 
 For a zcu102 board, this is `console=ttyPS0,115200n8`.
 
 There are three places where the linux command line may be set.
+If in doubt, set them all.
 
 1. From the device tree `/chosen` section
 
@@ -36,7 +37,8 @@ CONFIG_CMDLINE_FORCE=y
 setenv bootargs "earlycon clk_ignore_unused console=ttyPS0,115200n8"
 ```
 
-I recommend setting them all, although it seems like u-boot wins.  `CONFIG_CMDLINE_FORCE=y` apparently isn't always forceful enough...
+
+
 
 ## PMU version mis-match
 
