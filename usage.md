@@ -57,7 +57,7 @@ Image  rootfs.cpio.uboot  system.bit.bin  zynqmp-zcu102-rev1.0.dtb
 $ sudo cp output/images/{Image,rootfs.cpio.uboot,zynqmp-zcu102-rev1.0.patched.dtb} /srv/tftp/buildroot/
 ```
 
-Long form configuration for manual execution.  Note that `$fdt_addr` is used twice.  First as scratch space for bitstream file, the overwritten with a device tree binary.
+Long form configuration for manual execution.  Note that `$fdt_addr` is used twice.  First as scratch space for a bitstream file, then overwritten with a device tree binary.
 
 ```
 setenv autoload no
