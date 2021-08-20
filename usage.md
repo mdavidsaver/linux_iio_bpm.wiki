@@ -60,31 +60,38 @@ $ sudo cp output/images/{Image,rootfs.cpio.uboot,zynqmp-zcu102-rev1.0.patched.dt
 Long form configuration for manual execution.  Note that `$fdt_addr` is used twice.  First as scratch space for bitstream file, the overwritten with a device tree binary.
 
 ```
-setenv bin_name "buildroot/system.bit.bin"
+setenv autoload no
+setenv boot_dir "buildroot/"
+setenv bin_name "system.bit.bin"
 setenv kernel_addr 0x80000
 setenv initrd_addr 0x2000000
-setenv initrd_name "buildroot/rootfs.cpio.uboot"
+setenv image_name "Image"
+setenv initrd_name "rootfs.cpio.uboot"
 setenv fdt_addr 0x4000000
-setenv fdt_name "buildroot/zynqmp-zcu102-rev1.0.patch.dtb"
-dhcp ${kernel_addr}
-tftpboot ${fdt_addr} ${bin_name}
+setenv fdt_name "zynqmp-zcu102-rev1.0.patched.dtb"
+dhcp
+tftpboot ${fdt_addr} ${boot_dir}/${bin_name}
 fpga info 0
 fpga load 0 ${fdt_addr} ${filesize}
-tftpboot ${initrd_addr} ${initrd_name}
-tftpboot ${fdt_addr} ${fdt_name}
+tftpboot ${kernel_addr} ${boot_dir}/${image_name}
+tftpboot ${initrd_addr} ${boot_dir}/${initrd_name}
+tftpboot ${fdt_addr} ${boot_dir}/${fdt_name}
 booti ${kernel_addr} ${initrd_addr} ${fdt_addr}'
 ```
 
 Condensed configuration
 
 ```
-setenv bin_name "buildroot/system.bit.bin"
+setenv autoload no
 setenv kernel_addr 0x80000
 setenv initrd_addr 0x2000000
-setenv initrd_name "buildroot/rootfs.cpio.uboot"
 setenv fdt_addr 0x4000000
-setenv fdt_name "buildroot/zynqmp-zcu102-rev1.0.patch.dtb"
-setenv netboot 'dhcp ${kernel_addr} && tftpboot ${fdt_addr} ${bin_name} && fpga info 0 && fpga load 0 ${fdt_addr} ${filesize} && tftpboot ${initrd_addr} ${initrd_name} && tftpboot ${fdt_addr} ${fdt_name} && booti ${kernel_addr} ${initrd_addr} ${fdt_addr}'
+setenv boot_dir "buildroot2/"
+setenv bin_name "system.bit.bin"
+setenv image_name "Image"
+setenv initrd_name "rootfs.cpio.uboot"
+setenv fdt_name "zynqmp-zcu102-rev1.0.patched.dtb"
+setenv netboot 'dhcp && tftpboot ${fdt_addr} ${boot_dir}/${bin_name} && fpga info 0 && fpga load 0 ${fdt_addr} ${filesize} && tftpboot ${kernel_addr} ${boot_dir}/${image_name} && tftpboot ${initrd_addr} ${boot_dir}/${initrd_name} && tftpboot ${fdt_addr} ${boot_dir}/${fdt_name} && booti ${kernel_addr} ${initrd_addr} ${fdt_addr}'
 setenv modeboot netboot
 setenv bootcmd 'run $modeboot'
 saveenv
