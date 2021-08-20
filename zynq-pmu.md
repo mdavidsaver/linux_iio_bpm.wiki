@@ -3,8 +3,13 @@
 Those who unwisely mix and match u-boot and Linux versions for Xilinx ZYNQ and ZYNQMP may become familiar with:
 
 ```
+PMUFW:  v1.1
+...
 [    0.015917] bootconsole [cdns0] disabled
 ```
+
+In brief.  With ZYNQ, Kenrel >= xilinx-v2018.1 requires PMU firmware `>= v1.0`.
+Kernel <= xilinx-v2017.4 requires PMU firmware `v0.3`
 
 ## Early boot console
 
@@ -58,6 +63,4 @@ Release 2019.1   Aug 16 2021  -  20:32:07
 PMUFW:  v1.1
 ```
 
-This error actually comes from [`zynqmp_firmware_probe()`](https://github.com/Xilinx/linux-xlnx/blob/85077014c1d2f88d7ab1c10ec7643c73c4da66ac/drivers/firmware/xilinx/zynqmp.c#L2160) in `drivers/firmware/xilinx/zynqmp.c`.
-
-`ZYNQMP_PM_VERSION` is found either in [`include/linux/firmware/xlnx-zynqmp.`](https://github.com/Xilinx/linux-xlnx/blob/af88f405134da108f814cfdf5eac9f2b60f2b800/include/linux/firmware/xlnx-zynqmp.h#L19-L20)
+`ZYNQMP_PM_VERSION` was found first in `include/linux/soc/xilinx/zynqmp/firmware.h`, then later moved to `include/linux/firmware/xlnx-zynqmp.h`.
